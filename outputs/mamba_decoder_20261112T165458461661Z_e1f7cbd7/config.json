@@ -1,0 +1,108 @@
+{
+  "preprocessing_steps": [
+    "load_kdf",
+    "quality_filter",
+    "split_by_detected_trial_deadzone",
+    "align_lag",
+    "align_trials",
+    "select_features",
+    "window"
+  ],
+  "state_mode": "carry",
+  "model": {
+    "window_size": 10,
+    "prediction_lag_samples": 1
+  },
+  "data": {
+    "beta_threshold": 0.2,
+    "kdf_format": "cob",
+    "require_usable_timestamps": true,
+    "allow_missing_timestamps": true,
+    "sample_interval": null,
+    "base_dir": "/home/leonardo/unrbl_ml_pipeline/data/training_data",
+    "kdf_glob": "**/*.kdf",
+    "num_raw_features": 496,
+    "kinematic_column_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "dof_names": [
+      "thumb",
+      "index",
+      "mrp",
+      "thumb_int",
+      "wrist_fe",
+      "wrist_rot"
+    ]
+  },
+  "alignment": {
+    "lag_min": -20,
+    "lag_max": 20
+  },
+  "feature_selection": {
+    "count": 48,
+    "corr_threshold": 0.3,
+    "candidates": "emg"
+  },
+  "architecture": {
+    "mamba_width": 64,
+    "state_size": 16,
+    "conv_kernel": 4,
+    "expand": 2,
+    "tcn_width": 96,
+    "lstm_units": 96,
+    "head_units": 192,
+    "dropout": 0.2
+  },
+  "optimizer": "adamw",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "epochs": 500,
+  "min_epochs": 145,
+  "early_stopping_patience": 250,
+  "batch_size": 64,
+  "streams": 128,
+  "tbptt_steps": 16,
+  "seed": 0,
+  "loss": {
+    "type": "mse_pinn_jacobian",
+    "warmup_epochs": 20,
+    "temporal_ratio": 0.1,
+    "jacobian_ratio": 0.03
+  },
+  "split": {
+    "test_size": 0.15,
+    "val_size": 0.15,
+    "random_state": 42,
+    "trial_detection": {
+      "min_trial_len": 10,
+      "min_peak": 0.5,
+      "merge_gap": 0,
+      "active_eps": 1e-09,
+      "non_trial_policy": "train",
+      "pre_cue_samples": 40
+    }
+  },
+  "postprocessing": {
+    "deadband": {
+      "enabled": false
+    },
+    "latching_filter": {
+      "enabled": false
+    }
+  },
+  "model_name": "mamba_decoder",
+  "trial_alignment": {
+    "feature_indices": "emg",
+    "max_residual_lag_samples": 10,
+    "baseline_samples": 10,
+    "threshold_multiplier": 3.0,
+    "min_active_samples": 3
+  },
+  "output_dir": "/home/leonardo/unrbl_ml_pipeline/outputs"
+}

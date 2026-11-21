@@ -1,0 +1,6 @@
+{
+  "best_epoch": 292,
+  "best_checkpoint_full_strength": true,
+  "resume_from": null,
+  "checkpoint_dir": "/home/leonardo/unrbl_ml_pipeline/outputs/mamba_decoder_20261112T165458461661Z_e1f7cbd7/checkpoints"
+}

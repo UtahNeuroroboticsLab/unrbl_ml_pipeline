@@ -1,0 +1,4 @@
+{
+  "model": "mamba_decoder",
+  "model_file": "model.keras"
+}

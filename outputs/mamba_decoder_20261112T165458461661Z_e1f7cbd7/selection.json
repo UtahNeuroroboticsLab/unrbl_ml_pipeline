@@ -1,0 +1,2046 @@
+[
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/Pinch_KDFs32/trainKDF_20260731-125941.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.36232338349024457,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.7307136654853821,
+      0.7307136654853821,
+      0.7125129699707031,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/Pinch_KDFs32/trainKDF_20260807-135351.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.34982340534528095,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.6342517137527466,
+      0.6342517137527466,
+      0.8304370045661926,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/Pinch_KDFs32/trainKDF_20260816-142103.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.39402514696121216,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.781453549861908,
+      0.781453549861908,
+      0.801243782043457,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_FlexExt_KDFs32/trainKDF_20260722-203424.kdf",
+    "recording_date": "2026-07-22",
+    "status": "kept",
+    "reason": null,
+    "score": 0.38950135310490924,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5308725237846375,
+      0.5308725237846375,
+      0.5308725237846375,
+      0.0,
+      0.7443905472755432,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_FlexExt_KDFs32/trainKDF_20260802-094239.kdf",
+    "recording_date": "2026-08-02",
+    "status": "kept",
+    "reason": null,
+    "score": 0.34819980959097546,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.43929168581962585,
+      0.43929168581962585,
+      0.43929168581962585,
+      0.0,
+      0.7713238000869751,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_FlexExt_KDFs32/trainKDF_20260807-132403.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3847975532213847,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5217044949531555,
+      0.5217044949531555,
+      0.5217044949531555,
+      0.0,
+      0.7436718344688416,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_FlexExt_KDFs32/trainKDF_20260816-134047.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4953780670960744,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.7129546403884888,
+      0.7129546403884888,
+      0.7129546403884888,
+      0.0,
+      0.8334044814109802,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_KeyGrip_KDFs32/trainKDF_20260807-133027.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.6605731546878815,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.555678129196167,
+      0.555678129196167,
+      0.555678129196167,
+      0.7298594117164612,
+      0.7401017546653748,
+      0.8264433741569519
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_KeyGrip_KDFs32/trainKDF_20260816-134702.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5875619351863861,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5056192874908447,
+      0.5056192874908447,
+      0.5056192874908447,
+      0.7444227933883667,
+      0.4404597282409668,
+      0.823631227016449
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_KeyGrip_KDFs32/trainKDF_20260816-135341.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.6379246711730957,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5833191871643066,
+      0.5833191871643066,
+      0.5833191871643066,
+      0.7869930267333984,
+      0.5409477353096008,
+      0.749649703502655
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260731-121045.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.250875083108743,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.24697519838809967,
+      0.24697519838809967,
+      0.24697519838809967,
+      0.0,
+      0.44428133964538574,
+      0.32004356384277344
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260731-121406.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.27382297813892365,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.3737274706363678,
+      0.3737274706363678,
+      0.3737274706363678,
+      0.0,
+      0.0,
+      0.5217554569244385
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260731-121432.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.24764778713385263,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.2564545273780823,
+      0.2564545273780823,
+      0.2564545273780823,
+      0.0,
+      0.31815773248672485,
+      0.39836540818214417
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260731-122234.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.21336954832077026,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.4267390966415405,
+      0.4267390966415405,
+      0.4267390966415405,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260731-123346.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5966684222221375,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.738674521446228,
+      0.738674521446228,
+      0.738674521446228,
+      0.0,
+      0.6662458181381226,
+      0.6977411508560181
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260804-220719.kdf",
+    "recording_date": "2026-08-04",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5902658303578695,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.7016579508781433,
+      0.7016579508781433,
+      0.7016579508781433,
+      0.0,
+      0.6515393853187561,
+      0.7850817441940308
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260816-131633.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5855678915977478,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.6891019344329834,
+      0.6891019344329834,
+      0.6891019344329834,
+      0.0,
+      0.6256409287452698,
+      0.8204606175422668
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Pinch_KDFs32/trainKDF_20260816-132402.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5688827236493429,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.6752784252166748,
+      0.6752784252166748,
+      0.6752784252166748,
+      0.0,
+      0.616231381893158,
+      0.7712296843528748
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260515-134603.kdf",
+    "recording_date": "2026-05-15",
+    "status": "kept",
+    "reason": null,
+    "score": 0.48257185022036236,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.7173342108726501,
+      0.7173342108726501,
+      0.7173342108726501,
+      0.0,
+      0.0,
+      0.7434284687042236
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260517-083301.kdf",
+    "recording_date": "2026-05-17",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5753727654616038,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.848543643951416,
+      0.848543643951416,
+      0.848543643951416,
+      0.0,
+      0.0,
+      0.9066056609153748
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260629-194237.kdf",
+    "recording_date": "2026-06-29",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4689302146434784,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.6506969332695007,
+      0.6506969332695007,
+      0.6506969332695007,
+      0.0,
+      0.0,
+      0.8614904880523682
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260731-124114.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.42008598645528156,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5701262354850769,
+      0.5701262354850769,
+      0.5701262354850769,
+      0.0,
+      0.0,
+      0.8101372122764587
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260804-221430.kdf",
+    "recording_date": "2026-08-04",
+    "status": "kept",
+    "reason": null,
+    "score": 0.43167110284169513,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.6870850324630737,
+      0.6870850324630737,
+      0.6870850324630737,
+      0.0,
+      0.0,
+      0.5287715196609497
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260804-222140.kdf",
+    "recording_date": "2026-08-04",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3971859614054362,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5396555662155151,
+      0.5396555662155151,
+      0.5396555662155151,
+      0.0,
+      0.0,
+      0.7641490697860718
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_Rotation_KDFs32/trainKDF_20260816-133424.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.42551958560943604,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5543261170387268,
+      0.5543261170387268,
+      0.5543261170387268,
+      0.0,
+      0.0,
+      0.8901391625404358
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260629-204718.kdf",
+    "recording_date": "2026-06-29",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4335584094127019,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.4193297326564789,
+      0.7273402214050293,
+      0.7273402214050293,
+      0.7273402810096741,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260630-190040.kdf",
+    "recording_date": "2026-06-30",
+    "status": "kept",
+    "reason": null,
+    "score": 0.46964365243911743,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5017024278640747,
+      0.7720531225204468,
+      0.7720531225204468,
+      0.7720532417297363,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260712-104433.kdf",
+    "recording_date": "2026-07-12",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4747758408387502,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.2742176055908203,
+      0.8581458330154419,
+      0.8581458330154419,
+      0.8581457734107971,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260722-210559.kdf",
+    "recording_date": "2026-07-22",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4817268004020055,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.4414149224758148,
+      0.8163153529167175,
+      0.8163153529167175,
+      0.8163151741027832,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260724-163209.kdf",
+    "recording_date": "2026-07-24",
+    "status": "rejected",
+    "reason": "Score below beta 0.2",
+    "score": 0.14866753667593002,
+    "splits": [],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.47534120082855225,
+      0.13888798654079437,
+      0.13888798654079437,
+      0.13888804614543915,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260724-163754.kdf",
+    "recording_date": "2026-07-24",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5032121141751608,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.5051103830337524,
+      0.8380541205406189,
+      0.8380541205406189,
+      0.8380540609359741,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260728-210948.kdf",
+    "recording_date": "2026-07-28",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4966387450695038,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.603787362575531,
+      0.792015016078949,
+      0.792015016078949,
+      0.7920150756835938,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260731-125046.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4798737068970998,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5127716064453125,
+      0.7888234853744507,
+      0.7888234853744507,
+      0.788823664188385,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260807-140545.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5059497356414795,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5072444081306458,
+      0.842818021774292,
+      0.842818021774292,
+      0.8428179621696472,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260815-104043.kdf",
+    "recording_date": "2026-08-15",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4833100537459056,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.31638550758361816,
+      0.8611582517623901,
+      0.8611582517623901,
+      0.8611583113670349,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260816-143446.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5097399751345316,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5616236329078674,
+      0.8322719931602478,
+      0.8322719931602478,
+      0.8322722315788269,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/combo_flatPalmThumb_KDFs32/trainKDF_20260831-073909.kdf",
+    "recording_date": "2026-08-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.44065751632054645,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.4069744944572449,
+      0.7456569075584412,
+      0.7456569075584412,
+      0.7456567883491516,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260630-061710.kdf",
+    "recording_date": "2026-06-30",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3667282660802205,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.7965507507324219,
+      0.7019094228744507,
+      0.7019094228744507,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260630-194214.kdf",
+    "recording_date": "2026-06-30",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3640768229961395,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.8384168744087219,
+      0.6730220317840576,
+      0.6730220317840576,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260728-212215.kdf",
+    "recording_date": "2026-07-28",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4392165243625641,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.8249996304512024,
+      0.9051497578620911,
+      0.9051497578620911,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260728-212222.kdf",
+    "recording_date": "2026-07-28",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4536540110905965,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.8310284614562988,
+      0.9454478025436401,
+      0.9454478025436401,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260728-212231.kdf",
+    "recording_date": "2026-07-28",
+    "status": "kept",
+    "reason": null,
+    "score": 0.36110906799634296,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.8138412833213806,
+      0.6764065623283386,
+      0.6764065623283386,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260807-140031.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3662986954053243,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.8328324556350708,
+      0.6824798583984375,
+      0.6824798583984375,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/hook_KDFs32/trainKDF_20260816-142833.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3634673257668813,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.8235943913459778,
+      0.678604781627655,
+      0.678604781627655,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individualLong_KDFs32/trainKDF_20260908-095251.kdf",
+    "recording_date": "2026-09-08",
+    "status": "rejected",
+    "reason": "Score below beta 0.2",
+    "score": 0.12042371525118749,
+    "splits": [],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.2210971713066101,
+      0.2210971713066101,
+      0.2210971713066101,
+      0.0,
+      0.029813874512910843,
+      0.029436903074383736
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260517-083919.kdf",
+    "recording_date": "2026-05-17",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3342259203394254,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.2489723414182663,
+      0.6740807890892029,
+      0.7169701457023621,
+      0.3653322458267212,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260630-184746.kdf",
+    "recording_date": "2026-06-30",
+    "status": "kept",
+    "reason": null,
+    "score": 0.24671994149684906,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.3186647295951843,
+      0.2850480079650879,
+      0.512920618057251,
+      0.36368629336357117,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260703-063222.kdf",
+    "recording_date": "2026-07-03",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2476192762454351,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.28789234161376953,
+      0.3294903635978699,
+      0.5230680108070374,
+      0.3452649414539337,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260731-130535.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.25616852939128876,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.28921955823898315,
+      0.37726810574531555,
+      0.47489261627197266,
+      0.3956308960914612,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260801-104244.kdf",
+    "recording_date": "2026-08-01",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2008474332590898,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.28906068205833435,
+      0.2761354446411133,
+      0.5247673392295837,
+      0.11512113362550735,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260802-092155.kdf",
+    "recording_date": "2026-08-02",
+    "status": "kept",
+    "reason": null,
+    "score": 0.25012680143117905,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.35686495900154114,
+      0.261142760515213,
+      0.6373774409294128,
+      0.2453756481409073,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260802-093306.kdf",
+    "recording_date": "2026-08-02",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2265094891190529,
+    "splits": [
+      "train"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.3642779290676117,
+      0.29297661781311035,
+      0.5246734023094177,
+      0.17712898552417755,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260807-133724.kdf",
+    "recording_date": "2026-08-07",
+    "status": "kept",
+    "reason": null,
+    "score": 0.28652744988600415,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.4049200713634491,
+      0.38499414920806885,
+      0.5920096635818481,
+      0.3372408151626587,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260813-054137.kdf",
+    "recording_date": "2026-08-13",
+    "status": "kept",
+    "reason": null,
+    "score": 0.21724190066258112,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.1895425021648407,
+      0.3553465008735657,
+      0.5625020861625671,
+      0.19606031477451324,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260815-104611.kdf",
+    "recording_date": "2026-08-15",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3087429751952489,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.3676241636276245,
+      0.5473253726959229,
+      0.5252333283424377,
+      0.4122749865055084,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260816-140049.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2985545148452123,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.426157146692276,
+      0.3825277090072632,
+      0.6290565133094788,
+      0.35358572006225586,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260816-141103.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2936652402083079,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5005311369895935,
+      0.3715178370475769,
+      0.45511969923973083,
+      0.43482276797294617,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260831-072454.kdf",
+    "recording_date": "2026-08-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2368626743555069,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.1760425865650177,
+      0.3714520335197449,
+      0.5618786811828613,
+      0.3118027448654175,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260906-070654.kdf",
+    "recording_date": "2026-09-06",
+    "status": "kept",
+    "reason": null,
+    "score": 0.2690168172121048,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.450325071811676,
+      0.30998679995536804,
+      0.5520044565200806,
+      0.30178457498550415,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_DigitGrips_KDFs32/trainKDF_20260920-121408.kdf",
+    "recording_date": "2026-09-20",
+    "status": "kept",
+    "reason": null,
+    "score": 0.21768457939227423,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.12883831560611725,
+      0.3345165550708771,
+      0.49132540822029114,
+      0.35142719745635986,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/individualKDFs_trainKDF_20260920-132526.kdf",
+    "recording_date": "2026-09-20",
+    "status": "kept",
+    "reason": null,
+    "score": 0.35262344280878705,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.35717129707336426,
+      0.35717129707336426,
+      0.35717129707336426,
+      0.0,
+      0.5222406983375549,
+      0.5219860672950745
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260515-131331.kdf",
+    "recording_date": "2026-05-15",
+    "status": "kept",
+    "reason": null,
+    "score": 0.41267948349316913,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.4093788266181946,
+      0.4093788266181946,
+      0.4093788266181946,
+      0.0,
+      0.5395769476890564,
+      0.7083634734153748
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260629-190716.kdf",
+    "recording_date": "2026-06-29",
+    "status": "kept",
+    "reason": null,
+    "score": 0.32252490023771924,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.2369304597377777,
+      0.2369304597377777,
+      0.2369304597377777,
+      0.0,
+      0.5884273648262024,
+      0.6359306573867798
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260629-192652.kdf",
+    "recording_date": "2026-06-29",
+    "status": "kept",
+    "reason": null,
+    "score": 0.23630647361278534,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.4726129472255707,
+      0.4726129472255707,
+      0.4726129472255707,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260629-192714.kdf",
+    "recording_date": "2026-06-29",
+    "status": "kept",
+    "reason": null,
+    "score": 0.46983128786087036,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.5085444450378418,
+      0.5085444450378418,
+      0.5085444450378418,
+      0.0,
+      0.635352373123169,
+      0.6580020189285278
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260630-191246.kdf",
+    "recording_date": "2026-06-30",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3919297556082408,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.3994370698928833,
+      0.3994370698928833,
+      0.3994370698928833,
+      0.0,
+      0.5294662714004517,
+      0.623801052570343
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260728-205908.kdf",
+    "recording_date": "2026-07-28",
+    "status": "kept",
+    "reason": null,
+    "score": 0.458284725745519,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.588570773601532,
+      0.588570773601532,
+      0.588570773601532,
+      0.0,
+      0.2660650610923767,
+      0.7179309725761414
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260731-120037.kdf",
+    "recording_date": "2026-07-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.40749727686246234,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.46313270926475525,
+      0.46313270926475525,
+      0.46313270926475525,
+      0.0,
+      0.4719133675098419,
+      0.5836721658706665
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260801-103458.kdf",
+    "recording_date": "2026-08-01",
+    "status": "kept",
+    "reason": null,
+    "score": 0.3954869856437047,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.370512992143631,
+      0.370512992143631,
+      0.370512992143631,
+      0.0,
+      0.5632617473602295,
+      0.698121190071106
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260804-215902.kdf",
+    "recording_date": "2026-08-04",
+    "status": "kept",
+    "reason": null,
+    "score": 0.48520462214946747,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.47855547070503235,
+      0.47855547070503235,
+      0.47855547070503235,
+      0.0,
+      0.647273063659668,
+      0.8282882571220398
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260815-112828.kdf",
+    "recording_date": "2026-08-15",
+    "status": "kept",
+    "reason": null,
+    "score": 0.5214141259590784,
+    "splits": [
+      "train",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.6574126482009888,
+      0.6574126482009888,
+      0.6574126482009888,
+      0.0,
+      0.46962133049964905,
+      0.6866254806518555
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260816-130817.kdf",
+    "recording_date": "2026-08-16",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4517694115638733,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.48573166131973267,
+      0.48573166131973267,
+      0.48573166131973267,
+      0.0,
+      0.5189244747161865,
+      0.7344970107078552
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260831-071603.kdf",
+    "recording_date": "2026-08-31",
+    "status": "kept",
+    "reason": null,
+    "score": 0.41634810467561084,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.4089644253253937,
+      0.4089644253253937,
+      0.4089644253253937,
+      0.0,
+      0.5089700818061829,
+      0.7622252702713013
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260906-065057.kdf",
+    "recording_date": "2026-09-06",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4523008316755295,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 990.0
+    },
+    "per_dof_best_r": [
+      0.567075252532959,
+      0.567075252532959,
+      0.567075252532959,
+      0.0,
+      0.31564751267433167,
+      0.6969317197799683
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260906-085831.kdf",
+    "recording_date": "2026-09-06",
+    "status": "kept",
+    "reason": null,
+    "score": 0.4270680199066798,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.4814881980419159,
+      0.4814881980419159,
+      0.4814881980419159,
+      0.0,
+      0.4067736864089966,
+      0.7111698389053345
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/individual_KDFs32/trainKDF_20260906-091724.kdf",
+    "recording_date": "2026-09-06",
+    "status": "kept",
+    "reason": null,
+    "score": 0.40907154480616253,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.425586998462677,
+      0.425586998462677,
+      0.425586998462677,
+      0.0,
+      0.5315762758255005,
+      0.6460919976234436
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/thumbOpp_KDFs32/trainKDF_20260908-100546.kdf",
+    "recording_date": "2026-09-08",
+    "status": "rejected",
+    "reason": "Score below beta 0.2",
+    "score": 0.03936227162679037,
+    "splits": [],
+    "timing": {
+      "source": "recorded",
+      "nominal_interval": 992.0
+    },
+    "per_dof_best_r": [
+      0.0,
+      0.0,
+      0.0,
+      0.2361736297607422,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/thumbOpp_KDFs32/trainKDF_20260911-113413.kdf",
+    "recording_date": "2026-09-11",
+    "status": "rejected",
+    "reason": "Score below beta 0.2",
+    "score": 0.058717245856920876,
+    "splits": [],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.0,
+      0.0,
+      0.0,
+      0.35230347514152527,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "/home/leonardo/unrbl_ml_pipeline/data/training_data/thumbOpp_KDFs32/trainKDF_20260911-114031.kdf",
+    "recording_date": "2026-09-11",
+    "status": "rejected",
+    "reason": "Score below beta 0.2",
+    "score": 0.11547111471494038,
+    "splits": [],
+    "timing": {
+      "source": "sample_order",
+      "nominal_interval": 992.0,
+      "interval_source": "median_of_recording_medians",
+      "reason": "no positive timestamp progression",
+      "origin": 0.0,
+      "assumption": "Consecutive regularly sampled rows; unrecorded gaps cannot be detected."
+    },
+    "per_dof_best_r": [
+      0.0,
+      0.0,
+      0.0,
+      0.6928266882896423,
+      0.0,
+      0.0
+    ]
+  }
+]
