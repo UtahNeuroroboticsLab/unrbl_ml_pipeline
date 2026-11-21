@@ -37,9 +37,10 @@ DEFAULTS = {
     "gradient_clip": 1.0,
     "epochs": 500,
     "min_epochs": 145,
-    "early_stopping_patience": 45,
+    "early_stopping_patience": 250,
+    # "early_stopping_patience": 45,
     "batch_size": 64,
-    "streams": 4,
+    "streams": 32,
     "tbptt_steps": 16,
     "seed": 0,
     "loss": {

@@ -30,7 +30,7 @@
     "base_dir": "data/training_data",
     "kdf_format": "cob",
     "kdf_glob": "**/*.kdf",
-    "beta_threshold": 0.2,
+    "beta_threshold": 0.2, // correlation between kinematics and features. If below, dont train on that file.
     "num_raw_features": 496,
     "kinematic_column_indices": [
       0,
@@ -55,6 +55,14 @@
     "type": "mse_pinn_jacobian", // "mse" //
     "warmup_epochs": 20
   },
+  // Overrides apply only to the selected model. Other models retain their own
+  // architecture, window size, optimizer, and preprocessing defaults.
+  "model_overrides": {
+    "mamba_decoder": { // I think we specifiy the model here as a "key". basically if we switch the model we're using, the model override only applies to the mamba_decoder
+      "early_stopping_patience": 250
+    }
+  },
+
   "model": {
     "window_size": 10,
     "prediction_lag_samples": 1
@@ -68,6 +76,6 @@
     "corr_threshold": 0.3,
     "candidates": "emg"
   },
-  "streams": 4,
+  "streams": 32, // crank up gpu usage
   "tbptt_steps": 16
 }
