@@ -96,21 +96,33 @@ def run_training(model=None, *, config=None, config_path=None,
     then clstm_decoder. An explicit model always wins.
     Results include run_dir, model_path, metrics, history (neural models),
     resolved config, predictions, and preprocessing state.
+
+    TODO: make more configurable ~ Leo 11/16
     """
-    if isinstance(config, (str, Path)):
+    if isinstance(config, (str, Path)): # sanity checking config path is correct...
         config_path, config = config, None
     if model is None:
         model = resolve_model_name(user_config=config, config_path=config_path)
+
+    # adaptively resolve whether the model is a string ID or the actual object
     mod = _resolve_module(model)
+
+    # resolve the configured parameters, either from global user_config object or just parsed from the jsonc file
     merged = resolve_config(mod, user_config=config, config_path=config_path)
+    
+    # `merged`is a dictionary object of a bunch of the config ... need a more readable name
+
     if "save_path" in train_kwargs:
         raise ValueError("run_training manages model saving; use output_dir instead of save_path")
     if data_dir is not None:
         merged.setdefault("data", {})["base_dir"] = str(Path(data_dir).resolve())
     elif "base_dir" in merged.get("data", {}):
         merged["data"]["base_dir"] = str(Path(merged["data"]["base_dir"]).resolve())
+
     merged["output_dir"] = str(Path(output_dir or merged.get("output_dir", "outputs")).resolve())
+    
     run_dir = create_run_directory(merged["output_dir"], mod.name, merged.get("run_name"))
+    
     suffix = ".pkl" if getattr(mod, "model_type", "keras") == "estimator" else ".keras"
     model_path = run_dir / ("model" + suffix)
     progress = TrainingProgress(merged.get("preprocessing_steps", []), save_model=True,

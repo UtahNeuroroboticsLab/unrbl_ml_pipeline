@@ -380,6 +380,72 @@ Load default neural models using `keras.saving.load_model(path)` or the package'
 as recency-weighted MSE are rejected by this runner until their training plumbing is
 implemented. TFLite export and cross-validation are separate workflows.
 
+### Evaluate a saved model on a held-out KDF
+
+`tools/eval_kdf_with_model.py` runs a trained decoder on one labelled `.kdf` recording
+and reports regression metrics (MSE, RMSE, MAE, R2, correlation) against the KDF's stored
+kinematics. The KDF must not have been used during training.
+
+**What you need:** a saved model file and a held-out `.kdf`. Passing the training run's
+`config.json` is recommended because it carries the kinematic columns, window size,
+prediction lag, DOF names, and postprocessing used during training.
+
+| Model format | What config provides | Without config |
+|---|---|---|
+| `.keras` | columns, lag, postprocessing (window size read from the model) | works, but assumes default columns and no postprocessing |
+| `.tflite` | columns, window size, lag, postprocessing | must pass `--window-size` and `--kinematic-columns` manually |
+| `.pkl` (Kalman) | columns, postprocessing (no windowing needed) | works with default columns |
+
+#### Keras (most common case)
+
+```bash
+python tools/eval_kdf_with_model.py \
+  outputs/20261031-120000/model.keras \
+  data/held_out/new_recording.kdf \
+  --config outputs/20261031-120000/config.json \
+  --output outputs/evaluations/new_recording
+```
+
+#### TFLite (without a saved config)
+
+```bash
+python tools/eval_kdf_with_model.py decoder.tflite held_out.kdf \
+  --window-size 10 --kinematic-columns 0,1,2,3,4,5
+```
+
+#### Kalman decoder
+
+```bash
+python tools/eval_kdf_with_model.py outputs/run/model.pkl held_out.kdf \
+  --config outputs/run/config.json
+```
+
+#### Output
+
+Metrics print to stdout as JSON. With `--output <prefix>`, the tool also writes
+`<prefix>.metrics.json` and `<prefix>.predictions.npz` (containing `y_true` and
+`y_pred` arrays at full precision).
+
+#### From Python
+
+```python
+from tools.eval_kdf_with_model import evaluate
+
+metrics, y_true, y_pred = evaluate(
+    "outputs/20261031-120000/model.keras",
+    "data/held_out/new_recording.kdf",
+    kinematic_columns=[0, 1, 2, 3, 4, 5],
+    dof_names=["thumb", "index", "middle", "ring", "pinky", "wrist"],
+)
+```
+
+#### External models
+
+Neural models trained by this pipeline embed normalization layers. If evaluating an
+external `.keras` or `.tflite`, verify that input scaling, feature order, output units,
+window size, and lag match the original training procedure. Use `--postprocess off` to
+skip saved postprocessing and report raw decoder output.
+
 ## Mamba decoders
 
 Five Keras Mamba-1 variants support carry/reset training, train-only lag and channel selection, regularized objectives, and epoch-boundary resume. See [the Mamba guide](docs/mamba.md) and [declared loss compatibility](docs/loss_compatibility.md).
@@ -392,4 +458,29 @@ python testfile.py --model mamba_decoder --config config_mamba.jsonc
 
 # TODO
 
-make intuitive ubuntu install script
+- make intuitive ubuntu install script
+- figure out why kf train does not produce performance file
+
+## Preprocessing Steps
+
+*standard steps*:
+
+- "load_kdf",
+- "quality_filter",
+- "split_by_detected_trial_deadzone",
+- "align_lag",
+- "align_trials",
+- "normalize",
+- "window"
+
+*also*:
+- "select_features"
+- "split_by_detected_trial_session"
+- "split_by_detected_trial"
+- "split_by_file_chuncks"
+- "split_by_file"
+- "split_by_session"
+- "split_by_trial"
+- "split_holdout_latest"
+- "stateful_chunk"
+- "trajectory_chunk"
