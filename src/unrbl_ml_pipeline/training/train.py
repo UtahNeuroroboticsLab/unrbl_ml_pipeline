@@ -132,8 +132,8 @@ def _validate_pipeline_config(config, model_type):
         raise ValueError("split.test_size and val_size must be positive and sum to less than 1")
     if model_type != "estimator":
         loss_type = config.get("loss", {"type": "mse"}).get("type")
-        if "state_mode" not in config and loss_type not in ("mse", "huber", "idle_weighted_mse"):
-            raise ValueError(f"Loss {loss_type!r} is unsupported by the stateless KDF runner; use mse, huber, or idle_weighted_mse")
+        if "state_mode" not in config and loss_type not in ("mse", "rmse", "huber", "idle_weighted_mse"):
+            raise ValueError(f"Loss {loss_type!r} is unsupported by the stateless KDF runner; use mse, rmse, huber, or idle_weighted_mse")
         if int(config.get("epochs", 200)) < 1 or int(config.get("batch_size", 128)) < 1:
             raise ValueError("epochs and batch_size must be positive")
 

@@ -340,4 +340,4 @@ def stateful_predict(model, X, trial_id, lstm_units):
     return np.array(preds, dtype=np.float32)
 
 # Validated KDF objectives; array-based Keras training remains independent.
-supported_objectives = {'reset': ('mse', 'huber', 'idle_weighted_mse')}
+supported_objectives = {'reset': ('mse', 'rmse', 'huber', 'idle_weighted_mse')}

@@ -2,13 +2,14 @@
 
 LOSS_REQUIREMENTS = {
     "mse": "regression targets",
+    "rmse": "regression targets",
     "huber": "regression targets",
     "idle_weighted_mse": "regression targets",
     "mse_pinn": "consecutive samples, timestamps and trial boundaries",
     "mse_jacobian": "input derivatives and second-order parameter gradients",
     "mse_pinn_jacobian": "consecutive samples, timestamps, trial boundaries and second-order gradients",
 }
-STANDARD_LOSSES = ("mse", "huber", "idle_weighted_mse")
+STANDARD_LOSSES = ("mse", "rmse", "huber", "idle_weighted_mse")
 MAMBA_LOSSES = ("mse", "mse_pinn", "mse_jacobian", "mse_pinn_jacobian")
 
 

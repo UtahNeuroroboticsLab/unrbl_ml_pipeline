@@ -21,6 +21,10 @@ def mse_loss(y_true, y_pred):
     return tf.reduce_mean(tf.square(y_true - y_pred))
 
 
+def rmse_loss(y_true, y_pred):
+    return tf.sqrt(tf.reduce_mean(tf.square(y_true - y_pred)))
+
+
 def huber_loss(delta=1.0):
     h = tf.keras.losses.Huber(delta=delta)
 
@@ -265,6 +269,8 @@ def get_loss(loss_config):
 
     if loss_type == "mse":
         return mse_loss, False
+    if loss_type == "rmse":
+        return rmse_loss, False
     if loss_type == "huber":
         return huber_loss(loss_config.get("huber_delta", 1.0)), False
     if loss_type == "mse_with_delta_penalty":
@@ -279,7 +285,7 @@ def get_loss(loss_config):
             loss_config.get("recency_min_weight", 0.1)
         ), True
     raise ValueError(
-        f"Unknown loss.type '{loss_type}'. Available: mse, huber, "
+        f"Unknown loss.type '{loss_type}'. Available: mse, rmse, huber, "
         "mse_with_delta_penalty, idle_weighted_mse, recency_weighted_mse, "
         "predicted_trajectory_loss_fast (built via "
         "make_predicted_trajectory_loss_fast(), not get_loss())."
