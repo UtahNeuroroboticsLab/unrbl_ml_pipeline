@@ -2,7 +2,7 @@
   "model_name": "clstm_decoder",
   "run_name": "feedbackdecode_target_touching",
   "data": {
-    "base_dir": "../data/classproj/LF",
+    "base_dir": "../data/classproj/LF/LeoCringe2_1222026",
     "kdf_glob": "**/TrainingData_*.kdf",
     "kdf_format": "five_section",
     "num_raw_features": 720,
@@ -33,7 +33,7 @@
   },
   "batch_size": 1024,
   "learning_rate": 0.0008,
-  "loss": {"type": "rmse"},
+  "loss": {"type": "huber"},
   "output_dir": "../outputs",
   "model_overrides": {
     "clstm_decoder": {
@@ -43,7 +43,7 @@
       "model": {"window_size": 10, "prediction_lag_samples": 0},
       "stateful": false,
       "architecture": {
-        "conv_filters": 64,
+        "conv_filters": 128,
         "conv_kernel_size": 8,
         "lstm_units": 128,
         "dense_units": 50,
@@ -63,8 +63,8 @@
       "optimizer": "adam",
       "learning_rate": 0.0001,
       "batch_size": 128,
-      "epochs": 200,
-      "early_stopping_patience": 80,
+      "epochs": 500,
+      "early_stopping_patience": 300,
       "reduce_lr_patience": 8,
       "postprocessing": {
         "deadband": {"enabled": false},

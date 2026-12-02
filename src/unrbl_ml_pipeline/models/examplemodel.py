@@ -43,4 +43,4 @@ def build(input_shape, num_classes):
     ])
 
 # Validated KDF objectives; array-based Keras training remains independent.
-supported_objectives = {'reset': ('mse', 'huber', 'idle_weighted_mse')}
+supported_objectives = {'reset': ('mse', 'rmse', 'huber', 'idle_weighted_mse')}

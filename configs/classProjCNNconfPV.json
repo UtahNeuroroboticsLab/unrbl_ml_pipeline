@@ -1,0 +1,35 @@
+{
+  "model_name": "clstm_decoder",
+  "run_name": "feedbackdecode_target_touching",
+  "data": {
+    "base_dir": "data/classproj/PV",
+    "kdf_glob": "**/TrainingData_*.kdf",
+    "kdf_format": "five_section",
+    "num_raw_features": 720,
+    "kinematic_column_indices": [0, 1, 2, 3, 4, 5],
+    "dof_names": ["thumb", "index", "middle", "ring", "little", "thumbint"]
+  },
+  "preprocessing_steps": [
+    "load_kdf",
+    "split_by_file",
+    "align_lag",
+    "normalize",
+    "window"
+  ],
+  "split": {
+    "test_size": 0.15,
+    "val_size": 0.15,
+    "random_state": 42
+  },
+  "alignment": {
+    "lag_min": -20,
+    "lag_max": 20
+  },
+  "stateful": false,
+  "model": {
+    "window_size": 10,
+    "prediction_lag_samples": 0
+  },
+  "loss": {"type": "mse"},
+  "output_dir": "outputs"
+}

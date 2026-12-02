@@ -1,0 +1,280 @@
+"""Export a trained unrbl_ml_pipeline .keras decoder to a BRIDGE-loadable .onnx.
+
+BRIDGE's WindowedOnnxInferencer (src/InferencerProfiles/WindowedOnnxInferencer.ts) needs:
+  * one float32 input  [1 or symbolic, T (fixed), 528]
+  * one float32 output [1 or symbolic, 6]
+  * a sibling <stem>.bridge.json with layout, inputScale, frameIntervalMs, outputNames
+
+The pipeline trains on all 720 KDF features (192 neural + 528 EMG). In these recordings the
+192 neural columns are always exactly 0, so this script prepends 192 zeros inside the graph:
+BRIDGE feeds 528 EMG features and the trained 720-feature model sees what it saw in training.
+The script refuses to export if any training KDF it is given has non-zero neural columns.
+
+Usage (from the unrbl_ml_pipeline repo root):
+    python examples/classproj_onnx/export_bridge_onnx.py outputs/classproj/<run_dir>
+    python examples/classproj_onnx/export_bridge_onnx.py outputs/classproj/<run_dir> \\
+        --check-kdf data/classproj/LF/TrainingData_20261109-122702_123447.kdf
+
+Author: Leonardo M. Ferrisi (BRIDGE / unrbl_ml_pipeline)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+BRIDGE_FEATURES = 528
+KDF_FEATURES = 720
+NEURAL_FEATURES = KDF_FEATURES - BRIDGE_FEATURES  # 192, columns 0..191
+BRIDGE_OUTPUTS = 6
+LAYOUT = "feedbackdecode-528"
+# FeedbackDecode multiplies the Ripple stream by 0.2 before computing features; BRIDGE's
+# Ripple streamer does the same (FEEDBACKDECODE_INPUT_SCALE). KDFs from FeedbackDecode are
+# at this scale.
+DEFAULT_INPUT_SCALE = 0.2
+# One FeedbackDecode frame is 990 NIP ticks at 30 kHz = 33 ms.
+NIP_HZ = 30000.0
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("run", help="Run directory from unrbl-train, or a model.keras path")
+    p.add_argument("--out", help="Output .onnx path (default: <run_dir>/model.onnx)")
+    p.add_argument("--input-scale", type=float, default=DEFAULT_INPUT_SCALE)
+    p.add_argument("--frame-interval-ms", type=float,
+                   help="Feature frame interval. Default: measured from --check-kdf, else 33")
+    p.add_argument("--check-kdf", action="append", default=[],
+                   help="KDF used to (1) confirm neural columns are zero, (2) compare ONNX vs Keras "
+                        "on real windows. Repeatable.")
+    p.add_argument("--opset", type=int, default=17)
+    return p.parse_args(argv)
+
+
+def read_five_section_kdf(path):
+    """Return (nip_time [T], features [T,720]) from a 5-section FeedbackDecode KDF."""
+    raw = np.fromfile(path, dtype="<f4")
+    header = raw[:5].astype(int)
+    rows = int(header.sum())
+    if header[0] != 1 or header[1] != KDF_FEATURES or (raw.size - 5) % rows:
+        raise ValueError(f"{path}: not a 5-section KDF with {KDF_FEATURES} features (header {raw[:5]})")
+    values = raw[5:].reshape(-1, rows)
+    return values[:, 0].astype(np.float64), values[:, 1:1 + KDF_FEATURES].astype(np.float32)
+
+
+def resolve_run(run_arg):
+    path = Path(run_arg)
+    if path.is_dir():
+        model_path = path / "model.keras"
+        config_path = path / "config.json"
+    else:
+        model_path = path
+        config_path = path.with_name("config.json")
+    if not model_path.exists():
+        sys.exit(f"Model not found: {model_path}")
+    config = json.loads(config_path.read_text()) if config_path.exists() else {}
+    return model_path, config
+
+
+def build_bridge_wrapper(model):
+    """[B, T, 528] --> prepend 192 zeros --> trained [B, T, 720] model --> [B, 6]."""
+    import keras
+    from keras import layers
+
+    if len(model.inputs) != 1 or len(model.outputs) != 1:
+        sys.exit("Only single-input, single-output (stateless) models can be exported for BRIDGE.")
+    _, window, features = model.inputs[0].shape
+    if window is None:
+        sys.exit("Model window length is not fixed; BRIDGE needs a fixed T.")
+    if model.outputs[0].shape[-1] != BRIDGE_OUTPUTS:
+        sys.exit(f"Model outputs {model.outputs[0].shape[-1]} values; BRIDGE requires {BRIDGE_OUTPUTS}. "
+                 "Set data.kinematic_column_indices to exactly 6 columns and retrain.")
+
+    emg = keras.Input(shape=(window, BRIDGE_FEATURES), batch_size=1, name="emg_features")
+    if features == KDF_FEATURES:
+        # ZeroPadding1D pads the time axis, so pad features via a transpose round trip.
+        x = layers.Permute((2, 1))(emg)                         # [B, 528, T]
+        x = layers.ZeroPadding1D(padding=(NEURAL_FEATURES, 0))(x)  # [B, 720, T]
+        x = layers.Permute((2, 1))(x)                           # [B, T, 720]
+    elif features == BRIDGE_FEATURES:
+        x = emg
+    else:
+        sys.exit(f"Model expects {features} features; supported: {KDF_FEATURES} or {BRIDGE_FEATURES}.")
+    out = model(x)
+    return keras.Model(emg, out, name="bridge_windowed_emg"), int(window), int(features)
+
+
+def export_frozen_onnx(wrapper, window, out_path, opset):
+    """Convert through a tf.function so every variable (including the frozen Normalization
+    mean/variance) becomes a graph constant. keras Model.export(format="onnx") left those two
+    tensors as unfed graph inputs, which BRIDGE rejects.
+    """
+    import tensorflow as tf
+    import tf2onnx
+
+    spec = (tf.TensorSpec((None, window, BRIDGE_FEATURES), tf.float32, name="emg_features"),)
+
+    @tf.function(input_signature=spec)
+    def serve(emg_features):
+        return {"kinematics": wrapper(emg_features, training=False)}
+
+    tf2onnx.convert.from_function(serve, input_signature=spec, opset=opset, output_path=str(out_path))
+
+    # Keras 3 layers built from Python constants (Normalization mean/variance) are captured
+    # eager tensors, not variables, and tf2onnx emits them as unfed graph inputs. Bind each
+    # such input to its captured value as an initializer.
+    import onnx
+    from onnx import numpy_helper
+
+    concrete = serve.get_concrete_function()
+    captured = {}
+    for placeholder, value in zip(concrete.graph.internal_captures, concrete.captured_inputs):
+        if value.dtype != tf.resource:
+            captured[placeholder.name] = value.numpy()
+    m = onnx.load(str(out_path))
+    keep = []
+    for graph_input in m.graph.input:
+        if graph_input.name in captured:
+            m.graph.initializer.append(numpy_helper.from_array(captured[graph_input.name], graph_input.name))
+        else:
+            keep.append(graph_input)
+    del m.graph.input[:]
+    m.graph.input.extend(keep)
+    onnx.save(m, str(out_path))
+
+
+def clean_onnx(path):
+    """Keep only the feature tensor as a graph input and give the batch axis a readable name.
+
+    tf2onnx can list initializers (here the frozen normalization mean/variance) as graph
+    inputs. ONNX Runtime then reports them in inputMetadata, and BRIDGE rejects any graph
+    with more than one input. Constants stay as initializers; only the input list changes.
+    """
+    import onnx
+
+    m = onnx.load(str(path))
+    init_names = {t.name for t in m.graph.initializer}
+    real = [i for i in m.graph.input if i.name not in init_names]
+    if len(real) != len(m.graph.input):
+        del m.graph.input[:]
+        m.graph.input.extend(real)
+    for value in list(m.graph.input) + list(m.graph.output):
+        dim = value.type.tensor_type.shape.dim[0]
+        if not dim.HasField("dim_value"):
+            dim.dim_param = "batch"
+    used = {name for node in m.graph.node for name in node.input}
+    unused = [t for t in m.graph.initializer if t.name not in used]
+    for t in unused:
+        m.graph.initializer.remove(t)
+    onnx.checker.check_model(m)
+    onnx.save(m, str(path))
+
+
+def check_contract(session):
+    """Mirror WindowedOnnxInferencer.loadModel() checks. Returns (T, report lines)."""
+    ins, outs = session.get_inputs(), session.get_outputs()
+    lines = []
+    for kind, values in (("input", ins), ("output", outs)):
+        for v in values:
+            lines.append(f"  {kind:6s} name={v.name!r} shape={v.shape} type={v.type}")
+    problems = []
+    if len(ins) != 1 or len(outs) != 1:
+        problems.append("must have exactly one input and one output")
+    else:
+        i, o = ins[0], outs[0]
+        for v in (i, o):
+            if v.type != "tensor(float)":
+                problems.append(f"{v.name} must be float32")
+            if not (v.shape[0] == 1 or isinstance(v.shape[0], str)):
+                problems.append(f"{v.name} batch dim must be 1 or symbolic")
+        if len(i.shape) != 3 or i.shape[2] != BRIDGE_FEATURES or not isinstance(i.shape[1], int):
+            problems.append(f"input must be [1, T(fixed), {BRIDGE_FEATURES}]")
+        if len(o.shape) != 2 or o.shape[1] != BRIDGE_OUTPUTS:
+            problems.append(f"output must be [1, {BRIDGE_OUTPUTS}]")
+    if problems:
+        raise SystemExit("BRIDGE contract FAILED:\n  " + "\n  ".join(problems) + "\n" + "\n".join(lines))
+    return ins[0].shape[1], lines
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    import keras
+    import onnxruntime as ort
+
+    model_path, config = resolve_run(args.run)
+    out_path = Path(args.out) if args.out else model_path.with_name("model.onnx")
+    manifest_path = out_path.with_name(out_path.stem + ".bridge.json")
+
+    names = config.get("data", {}).get("dof_names")
+    if not names or len(names) != BRIDGE_OUTPUTS or len(set(names)) != BRIDGE_OUTPUTS:
+        sys.exit(f"config.json data.dof_names must be {BRIDGE_OUTPUTS} distinct names, got {names!r}")
+
+    # Real recordings: confirm the zero-padding assumption and measure the frame interval.
+    kdf_windows = []
+    frame_ms = args.frame_interval_ms
+    for kdf in args.check_kdf:
+        nip, feats = read_five_section_kdf(kdf)
+        if np.any(feats[:, :NEURAL_FEATURES] != 0):
+            sys.exit(f"{kdf}: neural columns 0..191 are not all zero; zero-padding would not "
+                     "reproduce training. This exporter supports EMG-only (zero neural) KDFs.")
+        if frame_ms is None:
+            frame_ms = float(np.median(np.diff(nip))) / NIP_HZ * 1000.0
+        kdf_windows.append(feats)
+    if frame_ms is None:
+        frame_ms = 33.0
+
+    model = keras.saving.load_model(model_path, compile=False)
+    wrapper, window, trained_features = build_bridge_wrapper(model)
+    print(f"Trained model: input [B, {window}, {trained_features}] --> output [B, {BRIDGE_OUTPUTS}]")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    export_frozen_onnx(wrapper, window, out_path, args.opset)
+
+    clean_onnx(out_path)
+
+    manifest = {
+        "layout": LAYOUT,
+        "inputScale": args.input_scale,
+        "frameIntervalMs": round(frame_ms, 3),
+        "outputNames": list(names),
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+    session = ort.InferenceSession(str(out_path), providers=["CPUExecutionProvider"])
+    t, lines = check_contract(session)
+    print("ONNX graph (BRIDGE contract OK):")
+    print("\n".join(lines))
+
+    # Numerical parity: ONNX(BRIDGE_FEATURES input) vs trained Keras model.
+    rng = np.random.default_rng(0)
+    batches = [rng.normal(0, 1, (8, window, KDF_FEATURES)).astype(np.float32)]
+    batches[0][:, :, :NEURAL_FEATURES] = 0
+    for feats in kdf_windows:
+        starts = np.linspace(0, len(feats) - window, num=min(64, len(feats) - window + 1)).astype(int)
+        batches.append(np.stack([feats[s:s + window] for s in starts]))
+    worst = 0.0
+    in_name, out_name = session.get_inputs()[0].name, session.get_outputs()[0].name
+    # The unrolled Keras LSTM becomes a fused ONNX LSTM op; float32 gate
+    # reordering between the two kernels drifts ~1e-4 on normalized DOFs.
+    # Tolerance is sized to catch structural export bugs (wrong weights,
+    # wrong feature width), not cross-framework round-off.
+    atol, rtol = 5e-4, 1e-2
+    for x in batches:
+        # ONNX always sees the BRIDGE_FEATURES-width slice; the Keras reference
+        # sees the width it was trained on (720 for the zero-padding route).
+        emg = x if x.shape[-1] == BRIDGE_FEATURES else x[:, :, NEURAL_FEATURES:]
+        ref = model.predict(x if trained_features == KDF_FEATURES else emg, verbose=0)
+        got = np.concatenate([session.run([out_name], {in_name: w[None]})[0] for w in emg])
+        np.testing.assert_allclose(got, ref, atol=atol, rtol=rtol)
+        worst = max(worst, float(np.max(np.abs(got - ref))))
+    n_windows = sum(len(b) for b in batches)
+    print(f"Parity ONNX vs Keras on {n_windows} windows: max |diff| = {worst:.2e} (atol {atol}, rtol {rtol}) OK")
+    print(f"Wrote {out_path}")
+    print(f"Wrote {manifest_path}: {json.dumps(manifest)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

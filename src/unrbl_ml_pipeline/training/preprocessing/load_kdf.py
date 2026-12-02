@@ -215,6 +215,17 @@ def run(state, config):
     expected = data_cfg.get("num_raw_features")
     if expected is not None and files[0].features.shape[1] != expected:
         raise ValueError(f"Expected {expected} features, found {files[0].features.shape[1]}")
+    
+    # Optional column selection, applied after the raw-width check so num_raw_features
+    # still describes the file. "emg" = columns 192..719 of a 720-feature KDF (the 528
+    # FeedbackDecode EMG features BRIDGE streams); "a:b" is inclusive; or an explicit list.
+    feature_cols = data_cfg.get("feature_column_indices")
+    if feature_cols is not None:
+        from .select_features import candidates
+        cols = candidates(feature_cols, files[0].features.shape[1])
+        for f in files:
+            f.features = np.ascontiguousarray(f.features[:, cols])
+
     names = data_cfg.get("dof_names")
     if names is not None and len(names) != files[0].kinematics.shape[1]:
         raise ValueError("data.dof_names must match the selected kinematic columns")
