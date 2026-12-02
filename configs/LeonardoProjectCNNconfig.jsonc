@@ -33,6 +33,43 @@
   },
   "batch_size": 1024,
   "learning_rate": 0.0008,
-  "loss": {"type": "mse"},
-  "output_dir": "../outputs"
+  "loss": {"type": "rmse"},
+  "output_dir": "../outputs",
+  "model_overrides": {
+    "clstm_decoder": {
+      "preprocessing_steps": [
+        "load_kdf", "quality_filter", "split_by_detected_trial_deadzone", "normalize", "window"
+      ],
+      "model": {"window_size": 10, "prediction_lag_samples": 0},
+      "stateful": false,
+      "architecture": {
+        "conv_filters": 64,
+        "conv_kernel_size": 8,
+        "lstm_units": 128,
+        "dense_units": 50,
+        "use_batch_norm": true,
+        "dropout": 0.0,
+        "use_deadband_activation_output": false
+      },
+      "split": {
+        "test_size": 0.15,
+        "val_size": 0.15,
+        "random_state": 42,
+        "trial_detection": {
+          "min_trial_len": 10, "min_peak": 0.5, "merge_gap": 0,
+          "active_eps": 1e-9, "non_trial_policy": "train"
+        }
+      },
+      "optimizer": "adam",
+      "learning_rate": 0.0001,
+      "batch_size": 128,
+      "epochs": 200,
+      "early_stopping_patience": 80,
+      "reduce_lr_patience": 8,
+      "postprocessing": {
+        "deadband": {"enabled": false},
+        "latching_filter": {"enabled": false}
+      }
+    }
+  }
 }
