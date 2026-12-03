@@ -32,6 +32,7 @@ _REGISTRY = {
     "clstm_decoder": "clstm_decoder",
     "clstm_kalman": "clstm_kalman",
     "kf_decoder": "kf_decoder",
+    "cnn_decoder": "cnn_decoder"
 }
 
 
