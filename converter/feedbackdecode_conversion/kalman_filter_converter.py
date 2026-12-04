@@ -127,9 +127,12 @@ def read_movement_names(training_set_path, dof_count):
     """
     Read movement names from a FeedbackDecode training_set file.
 
-    Each line is "name;flag;dof1;dof2;...;duration;". The DOF that a movement
-    drives is the 4-value group whose first value is nonzero, so the name is
-    assigned to that DOF number.
+    Each line is "name;flag;dof1;dof2;...;duration;": one MOVEMENT per row, one
+    4-value group per DOF, where a nonzero first value means the movement drives
+    that DOF. Rows are movements, not DOFs: a compound movement ('fist', 'flip')
+    drives several DOFs at once. Only a movement that drives exactly one DOF names
+    that DOF, and the first such movement wins. DOFs with no single-DOF movement
+    keep no name (callers fall back to 'DOF<n>').
 
     @param training_set_path - Path to the training_set file, or None.
     @param dof_count - Total DOF count in the decoder (NumDOF).
@@ -145,11 +148,16 @@ def read_movement_names(training_set_path, dof_count):
             continue
         name = parts[0]
         dof_groups = parts[2:2 + dof_count]
+        driven = []
         for dof_index, group in enumerate(dof_groups):
             first_value = float(group.split(',')[0])
             if first_value != 0.0:
-                names[dof_index + 1] = name
-                break
+                driven.append(dof_index + 1)
+        if len(driven) != 1:
+            continue
+        dof = driven[0]
+        if dof not in names:
+            names[dof] = name
     return names
 
 
