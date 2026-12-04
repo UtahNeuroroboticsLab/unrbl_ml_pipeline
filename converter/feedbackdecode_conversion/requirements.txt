@@ -1,0 +1,4 @@
+# feedbackdecode_conversion/requirements.txt
+# Packages for kalman_filter_converter.py (see KALMAN_FILTER_CONVERTER_README.md).
+numpy
+scipy

@@ -11,3 +11,4 @@ context.md
 CLAUDE.md
 AGENTS.md
 .ref
+converter/feedbackdecode_conversion/data/*
