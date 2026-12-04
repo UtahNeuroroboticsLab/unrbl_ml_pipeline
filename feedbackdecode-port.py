@@ -1,0 +1,114 @@
+"""Convert a Kalman decoder and select features from the latest training recording."""
+
+# How to run this script (Bash)
+# -----------------------------
+# 1. Open a terminal and run these two commands:
+#
+#    cd /home/leonardo/unrbl_ml_pipeline
+#    .venv/bin/python feedbackdecode-port.py converter/feedbackdecode_conversion/data/BIGNAME
+#
+#    For another run, replace converter/feedbackdecode_conversion/data/BIGNAME
+#    with the run folder's path. Put the path in double quotes if it has spaces.
+#
+# 2. At the "Training set" prompt, press Enter to use training_set3 for BIGNAME.
+#    At "KDF for sanity check", press Enter to use TrainingData_20261203-160754_162116.kdf.
+#    For other runs, a decoder prompt appears first if several TrainingData_*.mat
+#    files exist. At any prompt, type a listed number or a file path and press
+#    Enter. Relative paths are checked first from the directory where you ran
+#    the command, then from the run folder. Type paths with spaces as plain text.
+#
+# 3. Gram-Schmidt runs automatically on the latest training KDF by recording
+#    timestamp. Its same-stem .kef file must be in the run folder.
+#
+#    For BIGNAME, the script writes these two files inside BIGNAME, replacing
+#    existing files with the same names:
+#      TrainingData_20261203-160754_162116_162953.json        (Kalman decoder)
+#      TrainingData_20261203-160754_162116_gram_schmidt.json  (feature indices)
+
+import argparse
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from converter.feedbackdecode_conversion.kalman_filter_converter import convert, print_summary
+
+
+def latest_training_kdf(kdfs):
+    recordings = []
+    for path in kdfs:
+        match = re.fullmatch(r"TrainingData_(\d{8}-\d{6})_(\d{6})\.kdf", path.name)
+        if match:
+            session = datetime.strptime(match[1], "%Y%m%d-%H%M%S")
+            start = datetime.combine(session.date(), datetime.strptime(match[2], "%H%M%S").time())
+            if start < session:
+                start += timedelta(days=1)
+            recordings.append((start, path))
+    if not recordings:
+        raise SystemExit("Gram-Schmidt requires a TrainingData_<YYYYMMDD-HHMMSS>_<HHMMSS>.kdf in the run folder.")
+    return max(recordings)[1]
+
+
+def choose_file(folder, label, candidates, default=None, pattern="*"):
+    for number, path in enumerate(candidates, 1):
+        print(f"  {number}. {path.name}")
+    hint = f" [Enter for {default.name}]" if default else ""
+    while True:
+        answer = input(f"{label} (number or path){hint}: ").strip()
+        if not answer and default:
+            return default
+        if answer.isdecimal() and 1 <= int(answer) <= len(candidates):
+            return candidates[int(answer) - 1]
+        entered = Path(answer).expanduser()
+        for path in (entered, folder / entered):
+            if path.is_file() and path.match(pattern):
+                return path
+        print(f"Choose a listed file or enter a path to an existing {pattern} file.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run_folder", type=Path, help="Folder containing TrainingData_*.mat")
+    folder = parser.parse_args().run_folder.expanduser()
+    if not folder.is_dir():
+        parser.error(f"Run folder does not exist: {folder}")
+    decoders = sorted(p for p in folder.glob("TrainingData_*.mat") if p.is_file())
+    if not decoders:
+        parser.error(f"No TrainingData_*.mat decoder in {folder}")
+    if len(decoders) == 1:
+        decoder = decoders[0]
+    else:
+        print("Available Kalman decoders")
+        decoder = choose_file(folder, "Decoder", decoders, pattern="TrainingData_*.mat")
+    print(f"Converting {decoder.name}")
+
+    training_sets = sorted(p for p in folder.glob("training_set*") if p.is_file())
+    training_set = choose_file(folder, "Training set", training_sets,
+                               training_sets[0] if len(training_sets) == 1 else None)
+    matching_kdf = decoder.with_name(decoder.stem.rsplit("_", 1)[0] + ".kdf")
+    kdfs = sorted(p for p in folder.glob("*.kdf") if p.is_file())
+    kdf = choose_file(folder, "KDF for sanity check", kdfs,
+                      matching_kdf if matching_kdf in kdfs else None, "*.kdf")
+    panel = decoder.with_name(f"SSStruct_{decoder.stem.split('_')[1]}.mat")
+    is_task = kdf.name.startswith("TaskData_")
+    manifest, output = convert(
+        decoder, decoder.with_suffix(""), training_set_path=training_set,
+        kdf_path=None if is_task else kdf, task_kdf_path=kdf if is_task else None,
+        ss_struct_path=panel if panel.is_file() else None,
+    )
+    print_summary(manifest, output)
+
+    latest = latest_training_kdf(kdfs)
+    print(f"Running Gram-Schmidt on {latest.name}", flush=True)
+    selector = Path(__file__).resolve().parent / "converter/feedbackdecode_conversion/gram_schmidt_selector.py"
+    process = subprocess.run([sys.executable, str(selector), str(latest)])
+    if process.returncode:
+        raise SystemExit(process.returncode)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        raise SystemExit("Conversion cancelled.") from None
