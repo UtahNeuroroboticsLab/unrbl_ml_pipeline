@@ -1,4 +1,4 @@
-"""Convert a Kalman decoder and select features from the latest training recording."""
+"""Convert a FeedbackDecode run, select features, and optionally train another model."""
 
 # How to run this script (Bash)
 # -----------------------------
@@ -24,9 +24,16 @@
 #    existing files with the same names:
 #      TrainingData_20261203-160754_162116_162953.json        (Kalman decoder)
 #      TrainingData_20261203-160754_162116_gram_schmidt.json  (feature indices)
+#
+# 4. To configure another model, answer y, choose a model by number or name,
+#    then enter a config name (e.g. hand_cnn writes hand_cnn_config_train.jsonc
+#    inside the run folder). The config searches every *.kdf directly in that folder.
+#    Answer y to start training, or press Enter to print the Bash command for later.
 
 import argparse
+import json
 import re
+import shlex
 import subprocess
 import sys
 from datetime import datetime, timedelta
@@ -67,6 +74,71 @@ def choose_file(folder, label, candidates, default=None, pattern="*"):
         print(f"Choose a listed file or enter a path to an existing {pattern} file.")
 
 
+def ask_yes_no(question):
+    while True:
+        answer = input(f"{question} [y/N] ").strip().lower()
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("", "n", "no"):
+            return False
+        print("Enter y or n.")
+
+
+def configure_training(folder, manifest):
+    if not ask_yes_no("Create a training config for another model?"):
+        return
+
+    from unrbl_ml_pipeline import models
+    from unrbl_ml_pipeline.training.config import resolve_config
+
+    names = models.list_models()
+    for number, name in enumerate(names, 1):
+        print(f"  {number}. {name}")
+    while True:
+        model = input("Training model (number or name): ").strip().lower().replace("-", "_")
+        if model.isdecimal() and 1 <= int(model) <= len(names):
+            model = names[int(model) - 1]
+        if model in names:
+            break
+        print("Choose a listed model.")
+
+    movements = [state for state in manifest["outputs"]["states"] if state.get("active")]
+    config = resolve_config(model, user_config={
+        "data": {
+            "base_dir": ".", "kdf_glob": "*.kdf", "kdf_format": "five_section",
+            "feature_column_indices": "emg",
+            "kinematic_column_indices": [m["feedbackdecode_dof_1based"] - 1 for m in movements],
+            "dof_names": [m["name"] for m in movements],
+        },
+        "output_dir": "outputs",
+    })
+    suffix = "_config_train.jsonc"
+    while True:
+        name = input(f"Config filename or prefix (e.g. hand_cnn{suffix}): ").strip()
+        if name.endswith(suffix):
+            name = name[:-len(suffix)]
+        if not name or Path(name).name != name or name in (".", ".."):
+            print("Enter a filename prefix without directories.")
+            continue
+        path = folder / (name + suffix)
+        try:
+            with path.open("x", encoding="utf-8") as stream:
+                stream.write("// Training paths are relative to this config file.\n")
+                json.dump(config, stream, indent=2)
+                stream.write("\n")
+        except FileExistsError:
+            print(f"{path} already exists. Choose another name.")
+            continue
+        break
+
+    print(f"Wrote {path}")
+    command = [sys.executable, "-m", "unrbl_ml_pipeline.cli", "--config", str(path.resolve())]
+    if ask_yes_no("Start training now?"):
+        raise SystemExit(subprocess.run(command).returncode)
+    print("Run this command to start training:")
+    print(shlex.join(command))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_folder", type=Path, help="Folder containing TrainingData_*.mat")
@@ -105,6 +177,7 @@ def main():
     process = subprocess.run([sys.executable, str(selector), str(latest)])
     if process.returncode:
         raise SystemExit(process.returncode)
+    configure_training(folder, manifest)
 
 
 if __name__ == "__main__":
