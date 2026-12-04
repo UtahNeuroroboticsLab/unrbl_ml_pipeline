@@ -122,9 +122,17 @@ def load_one_kdf(path, kinematic_column_indices=None, kdf_format="cob"):
 
 
 def find_kdf_files(glob_pattern, base_dir=None):
-    """Resolve a glob into a sorted list of .kdf paths."""
+    """Resolve one pattern or a list of required patterns into unique KDF paths."""
+    if isinstance(glob_pattern, list):
+        paths = set()
+        for pattern in glob_pattern:
+            matches = find_kdf_files(pattern, base_dir)
+            if not matches:
+                raise FileNotFoundError(f"No KDF matched {pattern!r} in {base_dir or os.curdir}")
+            paths.update(matches)
+        return sorted(paths)
     if base_dir is not None and not os.path.isabs(glob_pattern):
-        glob_pattern = os.path.join(base_dir, glob_pattern)
+        glob_pattern = os.path.join(glob_mod.escape(os.fspath(base_dir)), glob_pattern)
     raw = glob_mod.glob(glob_pattern, recursive=True)
     return sorted(p for p in raw if os.path.isfile(p) and p.lower().endswith(".kdf"))
 

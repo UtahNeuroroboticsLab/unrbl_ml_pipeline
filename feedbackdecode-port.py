@@ -26,8 +26,9 @@
 #      TrainingData_20261203-160754_162116_gram_schmidt.json  (feature indices)
 #
 # 4. To configure another model, answer y, choose a model by number or name,
-#    then enter a config name (e.g. hand_cnn writes hand_cnn_config_train.jsonc
-#    inside the run folder). The config searches every *.kdf directly in that folder.
+#    then choose training KDFs by number (e.g. 3 or 1,3). Press Enter for all
+#    *.kdf files directly in the run folder. Enter a config name (e.g. hand_cnn
+#    writes hand_cnn_config_train.jsonc inside the run folder).
 #    Answer y to start training, or press Enter to print the Bash command for later.
 
 import argparse
@@ -37,6 +38,7 @@ import shlex
 import subprocess
 import sys
 from datetime import datetime, timedelta
+from glob import escape
 from pathlib import Path
 
 from converter.feedbackdecode_conversion.kalman_filter_converter import convert, print_summary
@@ -84,7 +86,22 @@ def ask_yes_no(question):
         print("Enter y or n.")
 
 
-def configure_training(folder, manifest):
+def choose_training_kdfs(kdfs):
+    print("KDF files for model training")
+    for number, path in enumerate(kdfs, 1):
+        print(f"  {number}. {path.name}")
+    while True:
+        answer = input("Choose one or more numbers separated by commas [Enter for all]: ").strip()
+        if answer.lower() in ("", "all"):
+            return "*.kdf"
+        entries = [entry.strip() for entry in answer.split(",")]
+        if all(entry.isdecimal() and 1 <= int(entry) <= len(kdfs) for entry in entries):
+            indices = sorted({int(entry) - 1 for entry in entries})
+            return [escape(kdfs[index].name) for index in indices]
+        print("Enter listed numbers, for example 1 or 1,3.")
+
+
+def configure_training(folder, manifest, kdfs):
     if not ask_yes_no("Create a training config for another model?"):
         return
 
@@ -105,7 +122,7 @@ def configure_training(folder, manifest):
     movements = [state for state in manifest["outputs"]["states"] if state.get("active")]
     config = resolve_config(model, user_config={
         "data": {
-            "base_dir": ".", "kdf_glob": "*.kdf", "kdf_format": "five_section",
+            "base_dir": ".", "kdf_glob": choose_training_kdfs(kdfs), "kdf_format": "five_section",
             "feature_column_indices": "emg",
             "kinematic_column_indices": [m["feedbackdecode_dof_1based"] - 1 for m in movements],
             "dof_names": [m["name"] for m in movements],
@@ -177,7 +194,7 @@ def main():
     process = subprocess.run([sys.executable, str(selector), str(latest)])
     if process.returncode:
         raise SystemExit(process.returncode)
-    configure_training(folder, manifest)
+    configure_training(folder, manifest, kdfs)
 
 
 if __name__ == "__main__":
