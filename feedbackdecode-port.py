@@ -27,9 +27,18 @@
 #
 # 4. To configure another model, answer y, choose a model by number or name,
 #    then choose training KDFs by number (e.g. 3 or 1,3). Press Enter for all
-#    *.kdf files directly in the run folder. Enter a config name (e.g. hand_cnn
+#    *.kdf files directly in the run folder. At the Gram-Schmidt prompt, answer y
+#    to train on the ordered EMG features from the generated selection JSON.
+#    The latest recording's Gram-Schmidt selection can differ from that decoder's.
+#    Press Enter for all 528 incoming EMG features. Enter a config name (e.g. hand_cnn
 #    writes hand_cnn_config_train.jsonc inside the run folder).
 #    Answer y to start training, or press Enter to print the Bash command for later.
+#    With five active targets, confirm a constant-zero sixth BRIDGE output
+#    named thumbint, or stop and retry training with a sixth active movement.
+#    For a windowed Keras model, export the finished run with:
+#    .venv/bin/python examples/classproj_onnx/export_bridge_onnx.py <run_directory>
+#    Load the resulting model.onnx and model.bridge.json in BRIDGE. For selected
+#    inputs, load the same *_gram_schmidt.json in the upstream Feature Selector.
 
 import argparse
 import json
@@ -42,6 +51,9 @@ from glob import escape
 from pathlib import Path
 
 from converter.feedbackdecode_conversion.kalman_filter_converter import convert, print_summary
+
+
+HAND_DOF_NAMES = dict(enumerate(("thumb", "index", "middle", "ring", "little", "thumbint"), start=1))
 
 
 def latest_training_kdf(kdfs):
@@ -101,7 +113,11 @@ def choose_training_kdfs(kdfs):
         print("Enter listed numbers, for example 1 or 1,3.")
 
 
-def configure_training(folder, manifest, kdfs):
+def configure_training(folder, manifest, kdfs, selection_path):
+    movements = [state for state in manifest["outputs"]["states"] if state.get("active")]
+    if len(movements) == 5:
+        print("Five active movement targets detected. Choose y below to configure a model. "
+              "For a neural model, you will confirm whether thumbint should be fixed at zero.")
     if not ask_yes_no("Create a training config for another model?"):
         return
 
@@ -119,7 +135,20 @@ def configure_training(folder, manifest, kdfs):
             break
         print("Choose a listed model.")
 
-    movements = [state for state in manifest["outputs"]["states"] if state.get("active")]
+    is_keras = models.get_model_type(model) == "keras"
+    if is_keras and len(movements) != 6:
+        if len(movements) == 5:
+            if not ask_yes_no("Found five active movement targets. Was this intentional? "
+                              "Choose y to fix the sixth BRIDGE output (thumbint) at zero, "
+                              "or n to stop and retry."):
+                print("Retry FeedbackDecode training with a sixth active movement target, then rerun this script.")
+                return
+            if "thumbint" in [m["name"] for m in movements]:
+                print("An active movement already uses the name thumbint. Check the target names and retry.")
+                return
+        else:
+            print(f"This decoder has {len(movements)} active Kalman targets. "
+                  "BRIDGE requires six distinct outputs. Retry training with six active targets for BRIDGE.")
     config = resolve_config(model, user_config={
         "data": {
             "base_dir": ".", "kdf_glob": choose_training_kdfs(kdfs), "kdf_format": "five_section",
@@ -129,6 +158,24 @@ def configure_training(folder, manifest, kdfs):
         },
         "output_dir": "outputs",
     })
+    if is_keras and len(movements) == 5:
+        config["bridge_export"] = {"append_zero_thumbint": True}
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))
+    emg_ids = selection["emg_feature_indices_0based"]
+    config["data"]["num_raw_features"] = 720
+    if ask_yes_no(f"Use the {len(emg_ids)} Gram-Schmidt EMG features from {selection_path.name}? "
+                  "Choose n for all 528 incoming EMG features."):
+        if (not emg_ids or any(type(i) is not int or not 0 <= i < 528 for i in emg_ids)
+                or len(set(emg_ids)) != len(emg_ids)):
+            raise SystemExit(f"{selection_path} must contain distinct EMG feature IDs in 0..527.")
+        columns = [192 + i for i in emg_ids]
+        config["data"]["feature_column_indices"] = columns
+        kalman_columns = [f["kdf_feature_index_0based"] for f in manifest["inputs"]["features"]]
+        if columns != kalman_columns:
+            print("The selected EMG inputs differ from the converted Kalman decoder's ordered inputs.")
+    # Both choices specify the final model inputs at KDF load time.
+    if "select_features" in config.get("preprocessing_steps", []):
+        config["preprocessing_steps"].remove("select_features")
     suffix = "_config_train.jsonc"
     while True:
         name = input(f"Config filename or prefix (e.g. hand_cnn{suffix}): ").strip()
@@ -184,7 +231,7 @@ def main():
     manifest, output = convert(
         decoder, decoder.with_suffix(""), training_set_path=training_set,
         kdf_path=None if is_task else kdf, task_kdf_path=kdf if is_task else None,
-        ss_struct_path=panel if panel.is_file() else None,
+        ss_struct_path=panel if panel.is_file() else None, dof_name_overrides=HAND_DOF_NAMES,
     )
     print_summary(manifest, output)
 
@@ -194,7 +241,7 @@ def main():
     process = subprocess.run([sys.executable, str(selector), str(latest)])
     if process.returncode:
         raise SystemExit(process.returncode)
-    configure_training(folder, manifest, kdfs)
+    configure_training(folder, manifest, kdfs, latest.with_name(latest.stem + "_gram_schmidt.json"))
 
 
 if __name__ == "__main__":

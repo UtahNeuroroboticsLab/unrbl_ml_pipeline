@@ -720,7 +720,8 @@ def check_live_parity(task_kdf_path, decode_start, decode_end, kalman_indices, m
 # ---------------------------------------------------------------------------
 
 def convert(mat_path, out_stem, training_set_path=None, kdf_path=None, fixture_path=None,
-            ss_struct_path=None, task_kdf_path=None, event_params_path=None, decode_start=None):
+            ss_struct_path=None, task_kdf_path=None, event_params_path=None, decode_start=None,
+            dof_name_overrides=None):
     """
     Convert one FeedbackDecode decoder and write <out_stem>.json (and a test fixture if asked).
 
@@ -760,6 +761,8 @@ def convert(mat_path, out_stem, training_set_path=None, kdf_path=None, fixture_p
         raise SystemExit('KalmanGain and KalmanThresh must have one [flexion, extension] row per movement.')
 
     movement_names = read_movement_names(training_set_path, dof_count)
+    if dof_name_overrides:
+        movement_names.update(dof_name_overrides)
     panel = read_panel_settings(ss_struct_path, movement_dofs)
     x0 = initial_state(A.shape[0], kalman_type)
     bounds = bounds_arrays(gains)
