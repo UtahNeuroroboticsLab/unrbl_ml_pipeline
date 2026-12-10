@@ -12,3 +12,4 @@ CLAUDE.md
 AGENTS.md
 .ref
 converter/feedbackdecode_conversion/data/*
+examples/classproj_onnx/data/*
