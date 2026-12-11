@@ -1,5 +1,11 @@
 """Export a trained unrbl_ml_pipeline .keras decoder to a BRIDGE-loadable .onnx.
 
+For a decoder trained on fewer than six DOFs, use --append-zero-dofs to fill the
+remaining BRIDGE slots with constant zeros at export time. For a decoder trained on
+thumb, index, and middle (in that order), this command exports [thumb, index, middle, 0, 0, 0]:
+
+    python examples/classproj_onnx/export_bridge_onnx.py <run_dir> --append-zero-dofs ring little thumbint
+
 BRIDGE's WindowedOnnxInferencer (src/InferencerProfiles/WindowedOnnxInferencer.ts) needs:
   * one float32 input  [1, T (fixed), N] for N selected features or all 528 EMG features
   * one float32 output [1 or symbolic, 6]
@@ -51,6 +57,8 @@ def parse_args(argv=None):
     p.add_argument("--check-kdf", action="append", default=[],
                    help="KDF used to (1) confirm neural columns are zero, (2) compare ONNX vs Keras "
                         "on real windows. Repeatable.")
+    p.add_argument("--append-zero-dofs", nargs="+", metavar="NAME",
+                   help="Append constant-zero outputs with these names to fill the six BRIDGE slots.")
     p.add_argument("--opset", type=int, default=17)
     return p.parse_args(argv)
 
@@ -100,7 +108,7 @@ def bridge_feature_ids(config, trained_width):
     return None if ids == list(range(BRIDGE_FEATURES)) else ids
 
 
-def build_bridge_wrapper(model, feature_ids=None, append_zero_thumbint=False):
+def build_bridge_wrapper(model, feature_ids=None, zero_output_count=0):
     """Adapt BRIDGE frames to the ordered inputs of the trained decoder."""
     import keras
     from keras import layers
@@ -110,7 +118,7 @@ def build_bridge_wrapper(model, feature_ids=None, append_zero_thumbint=False):
     _, window, features = model.inputs[0].shape
     if window is None:
         sys.exit("Model window length is not fixed; BRIDGE needs a fixed T.")
-    expected_outputs = BRIDGE_OUTPUTS - int(append_zero_thumbint)
+    expected_outputs = BRIDGE_OUTPUTS - zero_output_count
     if len(model.outputs[0].shape) != 2 or model.outputs[0].shape[-1] != expected_outputs:
         sys.exit(f"Expected trained output [batch, {expected_outputs}] for this BRIDGE export, "
                  f"got {model.outputs[0].shape}.")
@@ -127,8 +135,8 @@ def build_bridge_wrapper(model, feature_ids=None, append_zero_thumbint=False):
     else:
         sys.exit(f"Model expects {features} features; supported: {KDF_FEATURES} or {width}.")
     out = model(x)
-    if append_zero_thumbint:
-        out = keras.ops.pad(out, ((0, 0), (0, 1)), constant_values=0)
+    if zero_output_count:
+        out = keras.ops.pad(out, ((0, 0), (0, zero_output_count)), constant_values=0)
     return keras.Model(emg, out, name="bridge_windowed_emg"), int(window), int(features)
 
 
@@ -235,16 +243,21 @@ def main(argv=None):
 
     names = config.get("data", {}).get("dof_names")
     append_zero_thumbint = config.get("bridge_export", {}).get("append_zero_thumbint") is True
+    zero_names = args.append_zero_dofs or []
     if append_zero_thumbint:
+        if zero_names and zero_names != ["thumbint"]:
+            sys.exit("--append-zero-dofs conflicts with bridge_export.append_zero_thumbint.")
         if not isinstance(names, list) or len(names) != 5 or "thumbint" in names:
             sys.exit("A constant sixth thumbint requires five trained DOF names excluding thumbint.")
-        names = [*names, "thumbint"]
+        zero_names = ["thumbint"]
+    if isinstance(names, list) and names:
+        names = names + zero_names
     if not names or len(names) != BRIDGE_OUTPUTS or len(set(names)) != BRIDGE_OUTPUTS:
-        sys.exit(f"config.json data.dof_names must be {BRIDGE_OUTPUTS} distinct names, got {names!r}")
+        sys.exit(f"Trained and appended DOF names together must be {BRIDGE_OUTPUTS} distinct names, got {names!r}")
 
     model = keras.saving.load_model(model_path, compile=False)
     feature_ids = bridge_feature_ids(config, model.input_shape[-1])
-    wrapper, window, trained_features = build_bridge_wrapper(model, feature_ids, append_zero_thumbint)
+    wrapper, window, trained_features = build_bridge_wrapper(model, feature_ids, len(zero_names))
     print(f"Trained model: input [B, {window}, {trained_features}] --> output [B, {model.output_shape[-1]}]")
 
     # Real recordings: confirm the zero-padding assumption and measure the frame interval.
@@ -300,9 +313,9 @@ def main(argv=None):
             emg = emg[:, :, feature_ids]
         ref = model.predict(x if trained_features == KDF_FEATURES else emg, verbose=0)
         got = np.concatenate([session.run([out_name], {in_name: w[None]})[0] for w in emg])
-        if append_zero_thumbint:
-            np.testing.assert_array_equal(got[:, -1], 0.0)
-            got = got[:, :-1]
+        if zero_names:
+            np.testing.assert_array_equal(got[:, -len(zero_names):], 0.0)
+            got = got[:, :-len(zero_names)]
         np.testing.assert_allclose(got, ref, atol=atol, rtol=rtol)
         worst = max(worst, float(np.max(np.abs(got - ref))))
     n_windows = sum(len(b) for b in batches)
