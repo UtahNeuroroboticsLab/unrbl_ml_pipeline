@@ -233,17 +233,26 @@ def check_contract(session, width=BRIDGE_FEATURES):
 
 
 def main(argv=None):
+    # Read the command-line options. The run can be a training directory or the saved model itself.
     args = parse_args(argv)
     import keras
     import onnxruntime as ort
 
+    # The Keras file holds the decoder weights. Its training config identifies the input
+    # columns and the movements being predicted. Give both export files the same stem
+    # so BRIDGE can find the companion JSON when it loads the ONNX model.
     model_path, config = resolve_run(args.run)
     out_path = Path(args.out) if args.out else model_path.with_name("model.onnx")
     manifest_path = out_path.with_name(out_path.stem + ".bridge.json")
 
+    # Each output column represents one degree of freedom (DOF). Start with the names in
+    # training order. Extra names from the command line label constant-zero outputs
+    # that will follow the learned outputs in each prediction.
     names = config.get("data", {}).get("dof_names")
     append_zero_thumbint = config.get("bridge_export", {}).get("append_zero_thumbint") is True
     zero_names = args.append_zero_dofs or []
+    # Some five-output training configs already request a zero for thumbint. Honor that
+    # setting and check whether the command line requests a conflicting set of outputs.
     if append_zero_thumbint:
         if zero_names and zero_names != ["thumbint"]:
             sys.exit("--append-zero-dofs conflicts with bridge_export.append_zero_thumbint.")
@@ -252,11 +261,20 @@ def main(argv=None):
         zero_names = ["thumbint"]
     if isinstance(names, list) and names:
         names = names + zero_names
+    # BRIDGE needs six slots. Each needs a distinct label so a prediction can be
+    # associated with the intended movement.
     if not names or len(names) != BRIDGE_OUTPUTS or len(set(names)) != BRIDGE_OUTPUTS:
         sys.exit(f"Trained and appended DOF names together must be {BRIDGE_OUTPUTS} distinct names, got {names!r}")
 
+    # Load the decoder for prediction using its saved weights.
     model = keras.saving.load_model(model_path, compile=False)
+    # Translate the training columns into BRIDGE EMG IDs. For example, KDF column 192
+    # is EMG feature 0 because the first 192 KDF columns are neural features.
     feature_ids = bridge_feature_ids(config, model.input_shape[-1])
+    # The wrapper adapts the saved decoder to BRIDGE. For a three-finger decoder, it
+    # can turn [thumb, index, middle] into [thumb, index, middle, 0, 0, 0]. In the
+    # printed input shape, B counts windows. Each window contains a fixed number of
+    # consecutive frames, and each frame contains one value per training feature.
     wrapper, window, trained_features = build_bridge_wrapper(model, feature_ids, len(zero_names))
     print(f"Trained model: input [B, {window}, {trained_features}] --> output [B, {model.output_shape[-1]}]")
 
@@ -265,20 +283,32 @@ def main(argv=None):
     frame_ms = args.frame_interval_ms
     for kdf in args.check_kdf:
         nip, feats = read_five_section_kdf(kdf)
+        # For a 720-input decoder the wrapper supplies zeros for the neural columns.
+        # Check that these zeros reproduce what the decoder saw in this recording.
         if trained_features == KDF_FEATURES and np.any(feats[:, :NEURAL_FEATURES] != 0):
             sys.exit(f"{kdf}: neural columns 0..191 are not all zero; zero-padding would not "
                      "reproduce training. This exporter supports EMG-only (zero neural) KDFs.")
         if frame_ms is None:
+            # Adjacent timestamps give frame spacing in hardware ticks. Take the median,
+            # divide by ticks per second, then convert seconds to milliseconds. The first
+            # recording supplies this value unless the caller specified an interval.
             frame_ms = float(np.median(np.diff(nip))) / NIP_HZ * 1000.0
         kdf_windows.append(feats)
     if frame_ms is None:
+        # Use the default when neither a recording nor a timing override was supplied.
         frame_ms = 33.0
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    # Store the weights and normalization constants in the ONNX graph. The opset
+    # selects the version of ONNX operations used to express the calculation.
     export_frozen_onnx(wrapper, window, out_path, args.opset)
 
+    # Remove stored constants from the list of inputs that BRIDGE must supply.
     clean_onnx(out_path)
 
+    # The companion JSON describes how BRIDGE should prepare incoming frames and
+    # label predictions. For a selected-input model, featureIndices lists the
+    # EMG channels in the exact order expected by the decoder.
     manifest = {
         "layout": LAYOUT if feature_ids is None else LAYOUT + "-selected",
         "inputScale": args.input_scale,
@@ -288,31 +318,43 @@ def main(argv=None):
     if feature_ids is not None:
         manifest["featureIndices"] = feature_ids
 
+    # Open the saved file in ONNX Runtime and check the interface BRIDGE expects:
+    # one float32 window in, one row of six float32 predictions out.
     session = ort.InferenceSession(str(out_path), providers=["CPUExecutionProvider"])
     _, lines = check_contract(session, wrapper.input_shape[-1])
     print("ONNX graph (BRIDGE contract OK):")
     print("\n".join(lines))
 
-    # Compare BRIDGE frames against the same windows in training column order.
+    # Use a fixed random seed so the same eight synthetic windows are checked on every
+    # run, even without a recording. Array axes are [windows, frames, KDF columns].
     rng = np.random.default_rng(0)
     batches = [rng.normal(0, 1, (8, window, KDF_FEATURES)).astype(np.float32)]
     batches[0][:, :, :NEURAL_FEATURES] = 0
     for feats in kdf_windows:
+        # Sample up to 64 complete windows spread across this recording. The last
+        # valid starting frame is one window length before the end.
         starts = np.linspace(0, len(feats) - window, num=min(64, len(feats) - window + 1)).astype(int)
         batches.append(np.stack([feats[s:s + window] for s in starts]))
     worst = 0.0
     in_name, out_name = session.get_inputs()[0].name, session.get_outputs()[0].name
-    # The unrolled Keras LSTM becomes a fused ONNX LSTM op; float32 gate
-    # reordering between the two kernels drifts ~1e-4 on normalized DOFs.
-    # Tolerance is sized to catch structural export bugs (wrong weights,
-    # wrong feature width), not cross-framework round-off.
+    # Keras and ONNX Runtime can round intermediate calculations differently.
+    # For each learned output, allow an absolute difference of atol plus rtol
+    # times the magnitude of its Keras reference. The absolute term covers values near zero.
     atol, rtol = 5e-4, 1e-2
     for x in batches:
+        # Recreate the BRIDGE input by taking the EMG columns and, when needed,
+        # selecting channels in training order.
         emg = x[:, :, NEURAL_FEATURES:]
         if feature_ids is not None:
             emg = emg[:, :, feature_ids]
+        # Use the original Keras prediction as the reference. A legacy 720-input model
+        # gets the full KDF window. An EMG-input model gets the matching EMG columns.
         ref = model.predict(x if trained_features == KDF_FEATURES else emg, verbose=0)
+        # Run ONNX one window at a time, as BRIDGE does. w[None] adds the size-one
+        # batch dimension. Concatenate the rows to match the order of the Keras results.
         got = np.concatenate([session.run([out_name], {in_name: w[None]})[0] for w in emg])
+        # Check appended outputs for exact zeros, then remove those columns from the
+        # comparison array. Keras only provides reference values for learned outputs.
         if zero_names:
             np.testing.assert_array_equal(got[:, -len(zero_names):], 0.0)
             got = got[:, :-len(zero_names)]
@@ -320,11 +362,13 @@ def main(argv=None):
         worst = max(worst, float(np.max(np.abs(got - ref))))
     n_windows = sum(len(b) for b in batches)
     print(f"Parity ONNX vs Keras on {n_windows} windows: max |diff| = {worst:.2e} (atol {atol}, rtol {rtol}) OK")
+    # Write the companion file after the shape and numerical checks pass.
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Wrote {out_path}")
     print(f"Wrote {manifest_path}: {json.dumps(manifest)}")
     return 0
 
 
+# Start the export when this file is run directly. Importing it only defines the helpers.
 if __name__ == "__main__":
     raise SystemExit(main())
